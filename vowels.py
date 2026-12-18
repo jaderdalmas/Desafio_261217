@@ -1,35 +1,30 @@
-from typing import List
+# keep documentation to minimum, naming should self explain the methods
+from typing import List, Iterable
+
+VOWELS = frozenset("aeiou")
 
 
 def count_vowels(string: str) -> int:
-    """Count the number of vowels (a, e, i, o, u, A, E, I, O, U) in a string."""
-    vowels = "aeiouAEIOU"
-    count = 0
-    for char in string:
-        if char in vowels:
-            count += 1
-    return count
+    """Count vowels (case-insensitive)."""
+    return sum(1 for char in string if char.lower() in VOWELS)
+
 
 def count_vowels_lc(string: str) -> int:
-    """Count vowels using list comprehension approach."""
-    return sum(1 for char in string if char.lower() in "aeiou")
+    """Count vowels using generator expression (case-insensitive)."""
+    return sum(char.lower() in VOWELS for char in string)
 
-def alex_chris(s: List[str]) -> List[str]:
-    """Return ['Chris', 'Alex', ...] based on vowel count parity for each string."""
-    result = []
-    for string_item in s:
-        if count_vowels_lc(string_item) % 2 == 0:
-            result.append("Chris")
-        else:
-            result.append("Alex")
-    return result
+
+def alex_chris(string_list: Iterable[str]) -> List[str]:
+    """Return names based on vowel count parity: even->Chris, odd->Alex."""
+    return ["Chris" if count_vowels_lc(text) % 2 == 0 else "Alex" for text in string_list]
+
 
 if __name__ == "__main__":
-    count_input = "Hello World"
-    print(f"Number of vowels: {count_vowels(count_input)}")
+    count_test = "Hello World"
+    print(f"Vowels in '{count_test}': {count_vowels(count_test)}")
     
-    comprehension_input = "Python Programming"
-    print(f"Number of vowels (list comprehension): {count_vowels_lc(comprehension_input)}")
+    lc_test = "Python Programming"
+    print(f"Vowels in '{lc_test}': {count_vowels_lc(lc_test)}")
     
-    array = [count_input, comprehension_input, "qwrtp sdfghjkl zxcvbnm"]
-    print(alex_chris(array))
+    names_test = [count_test, lc_test, "qwrtp sdfghjkl zxcvbnm"]
+    print(f"Alex/Chris names: {alex_chris(names_test)}")
